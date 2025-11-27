@@ -13,7 +13,7 @@ export class Distributor extends Contract {
       .submit()
   }
 
-  public send(asset: Asset, destinations: Destination[]) {
+  public sendAsset(asset: Asset, destinations: Destination[]) {
     for (const [account, amount] of clone(destinations)) {
       itxn
         .assetTransfer({

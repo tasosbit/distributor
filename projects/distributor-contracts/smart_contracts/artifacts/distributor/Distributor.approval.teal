@@ -13,9 +13,9 @@ main:
     assert // OnCompletion must be NoOp
     txn ApplicationID
     assert
-    pushbytess 0xab690b69 0x84324e5c 0x2a5c6416 // method "optin(uint64)void", method "send(uint64,(address,uint64)[])void", method "sendAlgo((address,uint64)[])void"
+    pushbytess 0xab690b69 0xcc0b88a3 0x2a5c6416 // method "optin(uint64)void", method "sendAsset(uint64,(address,uint64)[])void", method "sendAlgo((address,uint64)[])void"
     txna ApplicationArgs 0
-    match optin send sendAlgo
+    match optin sendAsset sendAlgo
     err
 
 main___algots__.defaultCreate@10:
@@ -86,10 +86,10 @@ optin:
     return
 
 
-// smart_contracts/distributor/contract.algo.ts::Distributor.send[routing]() -> void:
-send:
+// smart_contracts/distributor/contract.algo.ts::Distributor.sendAsset[routing]() -> void:
+sendAsset:
     // smart_contracts/distributor/contract.algo.ts:16
-    // public send(asset: Asset, destinations: Destination[]) {
+    // public sendAsset(asset: Asset, destinations: Destination[]) {
     txna ApplicationArgs 1
     dup
     len
@@ -113,13 +113,13 @@ send:
     assert // invalid number of bytes for arc4.dynamic_array<arc4.tuple<account,uint64>>
     intc_0 // 0
 
-send_for_header@2:
+sendAsset_for_header@2:
     // smart_contracts/distributor/contract.algo.ts:17
     // for (const [account, amount] of clone(destinations)) {
     dup
     dig 2
     <
-    bz send_after_for@6
+    bz sendAsset_after_for@6
     dig 2
     extract 2 0
     dig 1
@@ -170,11 +170,11 @@ send_for_header@2:
     intc_1 // 1
     +
     bury 1
-    b send_for_header@2
+    b sendAsset_for_header@2
 
-send_after_for@6:
+sendAsset_after_for@6:
     // smart_contracts/distributor/contract.algo.ts:16
-    // public send(asset: Asset, destinations: Destination[]) {
+    // public sendAsset(asset: Asset, destinations: Destination[]) {
     intc_1 // 1
     return
 

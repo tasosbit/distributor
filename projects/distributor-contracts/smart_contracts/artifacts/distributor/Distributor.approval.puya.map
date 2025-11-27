@@ -63,15 +63,15 @@
       "stack_out": []
     },
     "19": {
-      "op": "pushbytess 0xab690b69 0x84324e5c 0x2a5c6416 // method \"optin(uint64)void\", method \"send(uint64,(address,uint64)[])void\", method \"sendAlgo((address,uint64)[])void\"",
+      "op": "pushbytess 0xab690b69 0xcc0b88a3 0x2a5c6416 // method \"optin(uint64)void\", method \"sendAsset(uint64,(address,uint64)[])void\", method \"sendAlgo((address,uint64)[])void\"",
       "defined_out": [
         "Method(optin(uint64)void)",
-        "Method(send(uint64,(address,uint64)[])void)",
-        "Method(sendAlgo((address,uint64)[])void)"
+        "Method(sendAlgo((address,uint64)[])void)",
+        "Method(sendAsset(uint64,(address,uint64)[])void)"
       ],
       "stack_out": [
         "Method(optin(uint64)void)",
-        "Method(send(uint64,(address,uint64)[])void)",
+        "Method(sendAsset(uint64,(address,uint64)[])void)",
         "Method(sendAlgo((address,uint64)[])void)"
       ]
     },
@@ -79,19 +79,19 @@
       "op": "txna ApplicationArgs 0",
       "defined_out": [
         "Method(optin(uint64)void)",
-        "Method(send(uint64,(address,uint64)[])void)",
         "Method(sendAlgo((address,uint64)[])void)",
+        "Method(sendAsset(uint64,(address,uint64)[])void)",
         "tmp%6#0"
       ],
       "stack_out": [
         "Method(optin(uint64)void)",
-        "Method(send(uint64,(address,uint64)[])void)",
+        "Method(sendAsset(uint64,(address,uint64)[])void)",
         "Method(sendAlgo((address,uint64)[])void)",
         "tmp%6#0"
       ]
     },
     "39": {
-      "op": "match optin send sendAlgo",
+      "op": "match optin sendAsset sendAlgo",
       "stack_out": []
     },
     "47": {
@@ -325,9 +325,9 @@
       "stack_out": []
     },
     "87": {
-      "subroutine": "smart_contracts/distributor/contract.algo.ts::Distributor.send[routing]",
+      "subroutine": "smart_contracts/distributor/contract.algo.ts::Distributor.sendAsset[routing]",
       "params": {},
-      "block": "send",
+      "block": "sendAsset",
       "stack_in": [],
       "op": "txna ApplicationArgs 1",
       "defined_out": [
@@ -600,7 +600,7 @@
       ]
     },
     "116": {
-      "block": "send_for_header@2",
+      "block": "sendAsset_for_header@2",
       "stack_in": [
         "asset#0",
         "destinations#0",
@@ -650,7 +650,7 @@
       ]
     },
     "120": {
-      "op": "bz send_after_for@6",
+      "op": "bz sendAsset_after_for@6",
       "stack_out": [
         "asset#0",
         "destinations#0",
@@ -1046,10 +1046,10 @@
       ]
     },
     "166": {
-      "op": "b send_for_header@2"
+      "op": "b sendAsset_for_header@2"
     },
     "169": {
-      "block": "send_after_for@6",
+      "block": "sendAsset_after_for@6",
       "stack_in": [
         "asset#0",
         "destinations#0",

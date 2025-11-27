@@ -1,5 +1,5 @@
 import { AlgorandClient } from '@algorandfoundation/algokit-utils'
-import algosdk from 'algosdk'
+import algosdk, { makeBasicAccountTransactionSigner } from 'algosdk'
 import { DistributorComposer, DistributorFactory } from '../artifacts/distributor/DistributorClient'
 
 // Below is a showcase of various deployment options you can use in TypeScript Client
@@ -15,35 +15,81 @@ export async function deploy() {
 
   const { appClient, result } = await factory.deploy({ onUpdate: 'append', onSchemaBreak: 'append' })
 
-  // If app was just created fund the app account
-  // if (['create', 'replace'].includes(result.operationPerformed)) {
+  const { assetId } = await algorand.send.assetCreate({
+    sender: deployer.addr,
+    total: 1_000_000n,
+    decimals: 6,
+    assetName: 'TestAsset',
+    unitName: 'TST',
+  })
+
   await algorand.send.payment({
     amount: (5).algo(),
     sender: deployer.addr,
     receiver: appClient.appAddress,
   })
-  // }
 
-  const accounts = new Array(256).fill(0).map(() => algosdk.generateAccount())
-  const allDestinations: [string, bigint][] = accounts.map((account) => [account.addr.toString(), 100_000n])
+  await appClient.send.optin({
+    args: { asset: assetId },
+    extraFee: (1000).microAlgo(),
+  })
 
-  let builder: DistributorComposer<any> = await appClient.newGroup()
+  const accounts = new Array(7 * 15).fill(0).map(() => algosdk.generateAccount())
 
-  for (const destinations of chunk(allDestinations, 16)) {
-    builder = builder.sendAlgo({
-      args: { destinations },
-      accessReferences: destinations.map((destination) => ({ address: destination[0] })),
+  await Promise.all(
+    accounts.map(async (account) =>
+      appClient
+        .newGroup()
+        .addTransaction(
+          await algorand.createTransaction.payment({
+            sender: deployer.addr,
+            signer: makeBasicAccountTransactionSigner(account),
+            receiver: account.addr,
+            amount: (0.201).algo(),
+          }),
+        )
+        .addTransaction(
+          await algorand.createTransaction.assetTransfer({
+            sender: account.addr,
+            receiver: account.addr,
+            assetId: assetId,
+            amount: 0n,
+          }),
+          makeBasicAccountTransactionSigner(account),
+        )
+        .send(),
+    ),
+  )
+
+  const allDestinations: [string, bigint][] = accounts.map((account) => [account.addr.toString(), 1n])
+
+  let builder: DistributorComposer<any> = await appClient.newGroup().addTransaction(
+    await algorand.createTransaction.assetTransfer({
+      sender: deployer.addr,
+      receiver: appClient.appAddress,
+      assetId: assetId,
+      amount: BigInt(accounts.length),
+    }),
+  )
+
+  for (const destinations of chunk(allDestinations, 7)) {
+    const accessReferences = [...destinations.map((destination) => ({ holding: { assetId, address: destination[0] } }))]
+    console.log({ l: accessReferences.length })
+    console.log(accessReferences)
+    builder = builder.sendAsset({
+      args: { destinations, asset: assetId },
+      accessReferences,
       extraFee: (destinations.length * 1000).microAlgo(),
     })
   }
 
-  const {
-    simulateResponse: {
-      txnGroups: [{ appBudgetConsumed }],
-    },
-  } = await builder.simulate()
+  // const {
+  //   simulateResponse: {
+  //     txnGroups: [{ appBudgetConsumed }],
+  //   },
+  // } = await builder.simulate()
 
-  console.log({ appBudgetConsumed })
+  // console.log({ appBudgetConsumed })
 
   const { txIds } = await builder.send({ populateAppCallResources: false })
   console.log(...txIds)
