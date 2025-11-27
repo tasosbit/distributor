@@ -1,5 +1,6 @@
 import { AlgorandClient } from '@algorandfoundation/algokit-utils'
-import { DistributorFactory } from '../artifacts/distributor/DistributorClient'
+import algosdk from 'algosdk'
+import { DistributorComposer, DistributorFactory } from '../artifacts/distributor/DistributorClient'
 
 // Below is a showcase of various deployment options you can use in TypeScript Client
 export async function deploy() {
@@ -15,19 +16,43 @@ export async function deploy() {
   const { appClient, result } = await factory.deploy({ onUpdate: 'append', onSchemaBreak: 'append' })
 
   // If app was just created fund the app account
-  if (['create', 'replace'].includes(result.operationPerformed)) {
-    await algorand.send.payment({
-      amount: (1).algo(),
-      sender: deployer.addr,
-      receiver: appClient.appAddress,
+  // if (['create', 'replace'].includes(result.operationPerformed)) {
+  await algorand.send.payment({
+    amount: (5).algo(),
+    sender: deployer.addr,
+    receiver: appClient.appAddress,
+  })
+  // }
+
+  const accounts = new Array(256).fill(0).map(() => algosdk.generateAccount())
+  const allDestinations: [string, bigint][] = accounts.map((account) => [account.addr.toString(), 100_000n])
+
+  let builder: DistributorComposer<any> = await appClient.newGroup()
+
+  for (const destinations of chunk(allDestinations, 16)) {
+    builder = builder.sendAlgo({
+      args: { destinations },
+      accessReferences: destinations.map((destination) => ({ address: destination[0] })),
+      extraFee: (destinations.length * 1000).microAlgo(),
     })
   }
 
-  const method = 'hello'  
-  const response = await appClient.send.hello({
-    args: { name: 'world' },
-  })
-  console.log(
-    `Called ${method} on ${appClient.appClient.appName} (${appClient.appClient.appId}) with name = world, received: ${response.return}`,
-  )
+  const {
+    simulateResponse: {
+      txnGroups: [{ appBudgetConsumed }],
+    },
+  } = await builder.simulate()
+
+  console.log({ appBudgetConsumed })
+
+  const { txIds } = await builder.send({ populateAppCallResources: false })
+  console.log(...txIds)
+}
+
+function chunk(array: any[], size: number) {
+  const chunkedArr = []
+  for (let i = 0; i < array.length; i += size) {
+    chunkedArr.push(array.slice(i, i + size))
+  }
+  return chunkedArr
 }

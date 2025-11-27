@@ -1,0 +1,1671 @@
+{
+  "version": 3,
+  "sources": [
+    "../../distributor/contract.algo.ts"
+  ],
+  "mappings": ";;;;;;;AAIA;;AAAA;;;AAAA;;AAAA;AAAA;AAAA;;AAAA;AAAA;;;;;;;;;;;;;;;;;AAAA;;;AAAA;;;;;;;;AAAA;AAAA;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AACE;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AACE;AAGmB;;AACF;;;;;;;AAJjB;;;;AAAA;;;AAAA;AADF;AAAA;AAUA;;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAA;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;;AACE;AAAA;;AAAA;AAAA;;;AAAA;;AAAA;;;AAAA;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAK;AAAL;;AAAK;AACH;;;;;;;;;AAAA;;;;AAAA;;;AAAA;;;;;;;;AAFJ;AAAA;AAYA;;;AAAA;;AAAA;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;;AACE;AAAA;;AAAA;AAAA;;;AAAA;;AAAA;;;AAAA;;AAAA;AAAA;;AAAA;AAAA;AAAA;AAAA;AAAA;AAAA;;;AAAK;AAAL;;AAAK;AACH;;;;;AAAA;;;AAAA;;;AAAA;;;;;;;;AAFJ;AAAA",
+  "op_pc_offset": 0,
+  "pc_events": {
+    "1": {
+      "subroutine": "@algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram",
+      "params": {},
+      "block": "main",
+      "stack_in": [],
+      "op": "intcblock 0 1 40 8"
+    },
+    "7": {
+      "op": "txn NumAppArgs",
+      "defined_out": [
+        "tmp%0#1"
+      ],
+      "stack_out": [
+        "tmp%0#1"
+      ]
+    },
+    "9": {
+      "op": "bz main___algots__.defaultCreate@10",
+      "stack_out": []
+    },
+    "12": {
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%2#0"
+      ],
+      "stack_out": [
+        "tmp%2#0"
+      ]
+    },
+    "14": {
+      "op": "!",
+      "defined_out": [
+        "tmp%3#0"
+      ],
+      "stack_out": [
+        "tmp%3#0"
+      ]
+    },
+    "15": {
+      "error": "OnCompletion must be NoOp",
+      "op": "assert // OnCompletion must be NoOp",
+      "stack_out": []
+    },
+    "16": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%4#0"
+      ],
+      "stack_out": [
+        "tmp%4#0"
+      ]
+    },
+    "18": {
+      "op": "assert",
+      "stack_out": []
+    },
+    "19": {
+      "op": "pushbytess 0xab690b69 0x84324e5c 0x2a5c6416 // method \"optin(uint64)void\", method \"send(uint64,(address,uint64)[])void\", method \"sendAlgo((address,uint64)[])void\"",
+      "defined_out": [
+        "Method(optin(uint64)void)",
+        "Method(send(uint64,(address,uint64)[])void)",
+        "Method(sendAlgo((address,uint64)[])void)"
+      ],
+      "stack_out": [
+        "Method(optin(uint64)void)",
+        "Method(send(uint64,(address,uint64)[])void)",
+        "Method(sendAlgo((address,uint64)[])void)"
+      ]
+    },
+    "36": {
+      "op": "txna ApplicationArgs 0",
+      "defined_out": [
+        "Method(optin(uint64)void)",
+        "Method(send(uint64,(address,uint64)[])void)",
+        "Method(sendAlgo((address,uint64)[])void)",
+        "tmp%6#0"
+      ],
+      "stack_out": [
+        "Method(optin(uint64)void)",
+        "Method(send(uint64,(address,uint64)[])void)",
+        "Method(sendAlgo((address,uint64)[])void)",
+        "tmp%6#0"
+      ]
+    },
+    "39": {
+      "op": "match optin send sendAlgo",
+      "stack_out": []
+    },
+    "47": {
+      "op": "err"
+    },
+    "48": {
+      "block": "main___algots__.defaultCreate@10",
+      "stack_in": [],
+      "op": "txn OnCompletion",
+      "defined_out": [
+        "tmp%7#0"
+      ],
+      "stack_out": [
+        "tmp%7#0"
+      ]
+    },
+    "50": {
+      "op": "!",
+      "defined_out": [
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%8#0"
+      ]
+    },
+    "51": {
+      "op": "txn ApplicationID",
+      "defined_out": [
+        "tmp%8#0",
+        "tmp%9#0"
+      ],
+      "stack_out": [
+        "tmp%8#0",
+        "tmp%9#0"
+      ]
+    },
+    "53": {
+      "op": "!",
+      "defined_out": [
+        "tmp%10#0",
+        "tmp%8#0"
+      ],
+      "stack_out": [
+        "tmp%8#0",
+        "tmp%10#0"
+      ]
+    },
+    "54": {
+      "op": "&&",
+      "defined_out": [
+        "tmp%11#0"
+      ],
+      "stack_out": [
+        "tmp%11#0"
+      ]
+    },
+    "55": {
+      "error": "OnCompletion must be NoOp && can only call when creating",
+      "op": "assert // OnCompletion must be NoOp && can only call when creating",
+      "stack_out": []
+    },
+    "56": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "57": {
+      "op": "return",
+      "stack_out": []
+    },
+    "58": {
+      "subroutine": "smart_contracts/distributor/contract.algo.ts::Distributor.optin[routing]",
+      "params": {},
+      "block": "optin",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "61": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ]
+    },
+    "62": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "len%0#0"
+      ]
+    },
+    "63": {
+      "op": "intc_3 // 8",
+      "defined_out": [
+        "8",
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "len%0#0",
+        "8"
+      ]
+    },
+    "64": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "eq%0#0"
+      ]
+    },
+    "65": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "66": {
+      "op": "btoi",
+      "defined_out": [
+        "asset#0"
+      ],
+      "stack_out": [
+        "asset#0"
+      ]
+    },
+    "67": {
+      "op": "itxn_begin"
+    },
+    "68": {
+      "op": "global CurrentApplicationAddress",
+      "defined_out": [
+        "asset#0",
+        "inner_txn_params%0%%param_AssetReceiver_idx_0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "inner_txn_params%0%%param_AssetReceiver_idx_0#0"
+      ]
+    },
+    "70": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "asset#0",
+        "inner_txn_params%0%%param_AssetReceiver_idx_0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "inner_txn_params%0%%param_AssetReceiver_idx_0#0",
+        "0"
+      ]
+    },
+    "71": {
+      "op": "itxn_field AssetAmount",
+      "stack_out": [
+        "asset#0",
+        "inner_txn_params%0%%param_AssetReceiver_idx_0#0"
+      ]
+    },
+    "73": {
+      "op": "itxn_field AssetReceiver",
+      "stack_out": [
+        "asset#0"
+      ]
+    },
+    "75": {
+      "op": "itxn_field XferAsset",
+      "stack_out": []
+    },
+    "77": {
+      "op": "pushint 4 // 4",
+      "defined_out": [
+        "4"
+      ],
+      "stack_out": [
+        "4"
+      ]
+    },
+    "79": {
+      "op": "itxn_field TypeEnum",
+      "stack_out": []
+    },
+    "81": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "0"
+      ]
+    },
+    "82": {
+      "op": "itxn_field Fee",
+      "stack_out": []
+    },
+    "84": {
+      "op": "itxn_submit"
+    },
+    "85": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "1"
+      ]
+    },
+    "86": {
+      "op": "return",
+      "stack_out": []
+    },
+    "87": {
+      "subroutine": "smart_contracts/distributor/contract.algo.ts::Distributor.send[routing]",
+      "params": {},
+      "block": "send",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1",
+      "defined_out": [
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "90": {
+      "op": "dup",
+      "defined_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "tmp%0#0 (copy)"
+      ]
+    },
+    "91": {
+      "op": "len",
+      "defined_out": [
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "len%0#0"
+      ]
+    },
+    "92": {
+      "op": "intc_3 // 8",
+      "defined_out": [
+        "8",
+        "len%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "len%0#0",
+        "8"
+      ]
+    },
+    "93": {
+      "op": "==",
+      "defined_out": [
+        "eq%0#0",
+        "tmp%0#0"
+      ],
+      "stack_out": [
+        "tmp%0#0",
+        "eq%0#0"
+      ]
+    },
+    "94": {
+      "error": "invalid number of bytes for arc4.uint64",
+      "op": "assert // invalid number of bytes for arc4.uint64",
+      "stack_out": [
+        "tmp%0#0"
+      ]
+    },
+    "95": {
+      "op": "btoi",
+      "defined_out": [
+        "asset#0"
+      ],
+      "stack_out": [
+        "asset#0"
+      ]
+    },
+    "96": {
+      "op": "txna ApplicationArgs 2"
+    },
+    "99": {
+      "op": "dupn 2",
+      "defined_out": [
+        "asset#0",
+        "destinations#0",
+        "destinations#0 (copy)"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "destinations#0",
+        "destinations#0 (copy)"
+      ]
+    },
+    "101": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "destinations#0",
+        "destinations#0 (copy)",
+        "0"
+      ]
+    },
+    "102": {
+      "error": "invalid array length header",
+      "op": "extract_uint16 // on error: invalid array length header",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "asset#0",
+        "destinations#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "destinations#0",
+        "aggregate%array_length%0#0"
+      ]
+    },
+    "103": {
+      "op": "dup",
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "aggregate%array_length%0#0"
+      ]
+    },
+    "104": {
+      "op": "cover 2",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "asset#0",
+        "destinations#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "aggregate%array_length%0#0"
+      ]
+    },
+    "106": {
+      "op": "intc_2 // 40",
+      "defined_out": [
+        "40",
+        "aggregate%array_length%0#0",
+        "asset#0",
+        "destinations#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "40"
+      ]
+    },
+    "107": {
+      "op": "*",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "asset#0",
+        "destinations#0",
+        "mul%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "mul%0#0"
+      ]
+    },
+    "108": {
+      "op": "pushint 2 // 2",
+      "defined_out": [
+        "2",
+        "aggregate%array_length%0#0",
+        "asset#0",
+        "destinations#0",
+        "mul%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "mul%0#0",
+        "2"
+      ]
+    },
+    "110": {
+      "op": "+",
+      "defined_out": [
+        "add%0#0",
+        "aggregate%array_length%0#0",
+        "asset#0",
+        "destinations#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "add%0#0"
+      ]
+    },
+    "111": {
+      "op": "swap",
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "add%0#0",
+        "destinations#0"
+      ]
+    },
+    "112": {
+      "op": "len",
+      "defined_out": [
+        "add%0#0",
+        "aggregate%array_length%0#0",
+        "asset#0",
+        "destinations#0",
+        "len%1#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "add%0#0",
+        "len%1#0"
+      ]
+    },
+    "113": {
+      "op": "==",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "asset#0",
+        "destinations#0",
+        "eq%1#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "eq%1#0"
+      ]
+    },
+    "114": {
+      "error": "invalid number of bytes for arc4.dynamic_array<arc4.tuple<account,uint64>>",
+      "op": "assert // invalid number of bytes for arc4.dynamic_array<arc4.tuple<account,uint64>>",
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0"
+      ]
+    },
+    "115": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "asset#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "116": {
+      "block": "send_for_header@2",
+      "stack_in": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "op": "dup",
+      "defined_out": [
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "117": {
+      "op": "dig 2",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "aggregate%array_length%0#0"
+      ]
+    },
+    "119": {
+      "op": "<",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "continue_looping%0#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "continue_looping%0#0"
+      ]
+    },
+    "120": {
+      "op": "bz send_after_for@6",
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "123": {
+      "op": "dig 2",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "destinations#0"
+      ]
+    },
+    "125": {
+      "op": "extract 2 0",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "aggregate%array_trimmed%0#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "aggregate%array_trimmed%0#0"
+      ]
+    },
+    "128": {
+      "op": "dig 1",
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "aggregate%array_trimmed%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "130": {
+      "op": "dup",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "aggregate%array_trimmed%0#0",
+        "destinations#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0 (copy)"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "aggregate%array_trimmed%0#0",
+        "item_index_internal%0#0 (copy)",
+        "item_index_internal%0#0 (copy)"
+      ]
+    },
+    "131": {
+      "op": "cover 2",
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "aggregate%array_trimmed%0#0",
+        "item_index_internal%0#0 (copy)"
+      ]
+    },
+    "133": {
+      "op": "intc_2 // 40",
+      "defined_out": [
+        "40",
+        "aggregate%array_length%0#0",
+        "aggregate%array_trimmed%0#0",
+        "destinations#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0 (copy)"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "aggregate%array_trimmed%0#0",
+        "item_index_internal%0#0 (copy)",
+        "40"
+      ]
+    },
+    "134": {
+      "op": "*",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "aggregate%array_trimmed%0#0",
+        "aggregate%bytes_offset%0#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "aggregate%array_trimmed%0#0",
+        "aggregate%bytes_offset%0#0"
+      ]
+    },
+    "135": {
+      "op": "intc_2 // 40",
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "aggregate%array_trimmed%0#0",
+        "aggregate%bytes_offset%0#0",
+        "40"
+      ]
+    },
+    "136": {
+      "error": "index access is out of bounds",
+      "op": "extract3 // on error: index access is out of bounds",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "aggregate%encoded_element%0#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "aggregate%encoded_element%0#0"
+      ]
+    },
+    "137": {
+      "op": "dup",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "aggregate%encoded_element%0#0",
+        "aggregate%encoded_element%0#0 (copy)",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "aggregate%encoded_element%0#0",
+        "aggregate%encoded_element%0#0 (copy)"
+      ]
+    },
+    "138": {
+      "op": "extract 0 32",
+      "defined_out": [
+        "account#0",
+        "aggregate%array_length%0#0",
+        "aggregate%encoded_element%0#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "aggregate%encoded_element%0#0",
+        "account#0"
+      ]
+    },
+    "141": {
+      "op": "swap",
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "account#0",
+        "aggregate%encoded_element%0#0"
+      ]
+    },
+    "142": {
+      "op": "pushint 32 // 32",
+      "defined_out": [
+        "32",
+        "account#0",
+        "aggregate%array_length%0#0",
+        "aggregate%encoded_element%0#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "account#0",
+        "aggregate%encoded_element%0#0",
+        "32"
+      ]
+    },
+    "144": {
+      "op": "extract_uint64",
+      "defined_out": [
+        "account#0",
+        "aggregate%array_length%0#0",
+        "amount#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "account#0",
+        "amount#0"
+      ]
+    },
+    "145": {
+      "op": "itxn_begin"
+    },
+    "146": {
+      "op": "itxn_field AssetAmount",
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "account#0"
+      ]
+    },
+    "148": {
+      "op": "itxn_field AssetReceiver",
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "150": {
+      "op": "dig 4",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "asset#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "asset#0"
+      ]
+    },
+    "152": {
+      "op": "itxn_field XferAsset",
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "154": {
+      "op": "pushint 4 // 4",
+      "defined_out": [
+        "4",
+        "aggregate%array_length%0#0",
+        "asset#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "4"
+      ]
+    },
+    "156": {
+      "op": "itxn_field TypeEnum",
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "158": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "aggregate%array_length%0#0",
+        "asset#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "0"
+      ]
+    },
+    "159": {
+      "op": "itxn_field Fee",
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "161": {
+      "op": "itxn_submit"
+    },
+    "162": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1",
+        "aggregate%array_length%0#0",
+        "asset#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "1"
+      ]
+    },
+    "163": {
+      "op": "+",
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "164": {
+      "op": "bury 1",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "asset#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "166": {
+      "op": "b send_for_header@2"
+    },
+    "169": {
+      "block": "send_after_for@6",
+      "stack_in": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "1"
+      ]
+    },
+    "170": {
+      "op": "return",
+      "stack_out": [
+        "asset#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "171": {
+      "subroutine": "smart_contracts/distributor/contract.algo.ts::Distributor.sendAlgo[routing]",
+      "params": {},
+      "block": "sendAlgo",
+      "stack_in": [],
+      "op": "txna ApplicationArgs 1"
+    },
+    "174": {
+      "op": "dupn 2",
+      "defined_out": [
+        "destinations#0",
+        "destinations#0 (copy)"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "destinations#0",
+        "destinations#0 (copy)"
+      ]
+    },
+    "176": {
+      "op": "intc_0 // 0",
+      "stack_out": [
+        "destinations#0",
+        "destinations#0",
+        "destinations#0 (copy)",
+        "0"
+      ]
+    },
+    "177": {
+      "error": "invalid array length header",
+      "op": "extract_uint16 // on error: invalid array length header",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "destinations#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "destinations#0",
+        "aggregate%array_length%0#0"
+      ]
+    },
+    "178": {
+      "op": "dup",
+      "stack_out": [
+        "destinations#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "aggregate%array_length%0#0"
+      ]
+    },
+    "179": {
+      "op": "cover 2",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "destinations#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "aggregate%array_length%0#0"
+      ]
+    },
+    "181": {
+      "op": "intc_2 // 40",
+      "defined_out": [
+        "40",
+        "aggregate%array_length%0#0",
+        "destinations#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "40"
+      ]
+    },
+    "182": {
+      "op": "*",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "mul%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "mul%0#0"
+      ]
+    },
+    "183": {
+      "op": "pushint 2 // 2",
+      "defined_out": [
+        "2",
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "mul%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "mul%0#0",
+        "2"
+      ]
+    },
+    "185": {
+      "op": "+",
+      "defined_out": [
+        "add%0#0",
+        "aggregate%array_length%0#0",
+        "destinations#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "add%0#0"
+      ]
+    },
+    "186": {
+      "op": "swap",
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "add%0#0",
+        "destinations#0"
+      ]
+    },
+    "187": {
+      "op": "len",
+      "defined_out": [
+        "add%0#0",
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "len%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "add%0#0",
+        "len%0#0"
+      ]
+    },
+    "188": {
+      "op": "==",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "eq%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "eq%0#0"
+      ]
+    },
+    "189": {
+      "error": "invalid number of bytes for arc4.dynamic_array<arc4.tuple<account,uint64>>",
+      "op": "assert // invalid number of bytes for arc4.dynamic_array<arc4.tuple<account,uint64>>",
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0"
+      ]
+    },
+    "190": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "191": {
+      "block": "sendAlgo_for_header@2",
+      "stack_in": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "op": "dup",
+      "defined_out": [
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "192": {
+      "op": "dig 2",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "aggregate%array_length%0#0"
+      ]
+    },
+    "194": {
+      "op": "<",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "continue_looping%0#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "continue_looping%0#0"
+      ]
+    },
+    "195": {
+      "op": "bz sendAlgo_after_for@6",
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "198": {
+      "op": "dig 2",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "destinations#0"
+      ]
+    },
+    "200": {
+      "op": "extract 2 0",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "aggregate%array_trimmed%0#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "aggregate%array_trimmed%0#0"
+      ]
+    },
+    "203": {
+      "op": "dig 1",
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "aggregate%array_trimmed%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "205": {
+      "op": "dup",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "aggregate%array_trimmed%0#0",
+        "destinations#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0 (copy)"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "aggregate%array_trimmed%0#0",
+        "item_index_internal%0#0 (copy)",
+        "item_index_internal%0#0 (copy)"
+      ]
+    },
+    "206": {
+      "op": "cover 2",
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "aggregate%array_trimmed%0#0",
+        "item_index_internal%0#0 (copy)"
+      ]
+    },
+    "208": {
+      "op": "intc_2 // 40",
+      "defined_out": [
+        "40",
+        "aggregate%array_length%0#0",
+        "aggregate%array_trimmed%0#0",
+        "destinations#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0 (copy)"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "aggregate%array_trimmed%0#0",
+        "item_index_internal%0#0 (copy)",
+        "40"
+      ]
+    },
+    "209": {
+      "op": "*",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "aggregate%array_trimmed%0#0",
+        "aggregate%bytes_offset%0#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "aggregate%array_trimmed%0#0",
+        "aggregate%bytes_offset%0#0"
+      ]
+    },
+    "210": {
+      "op": "intc_2 // 40",
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "aggregate%array_trimmed%0#0",
+        "aggregate%bytes_offset%0#0",
+        "40"
+      ]
+    },
+    "211": {
+      "error": "index access is out of bounds",
+      "op": "extract3 // on error: index access is out of bounds",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "aggregate%encoded_element%0#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "aggregate%encoded_element%0#0"
+      ]
+    },
+    "212": {
+      "op": "dup",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "aggregate%encoded_element%0#0",
+        "aggregate%encoded_element%0#0 (copy)",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "aggregate%encoded_element%0#0",
+        "aggregate%encoded_element%0#0 (copy)"
+      ]
+    },
+    "213": {
+      "op": "extract 0 32",
+      "defined_out": [
+        "account#0",
+        "aggregate%array_length%0#0",
+        "aggregate%encoded_element%0#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "aggregate%encoded_element%0#0",
+        "account#0"
+      ]
+    },
+    "216": {
+      "op": "swap",
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "account#0",
+        "aggregate%encoded_element%0#0"
+      ]
+    },
+    "217": {
+      "op": "pushint 32 // 32",
+      "defined_out": [
+        "32",
+        "account#0",
+        "aggregate%array_length%0#0",
+        "aggregate%encoded_element%0#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "account#0",
+        "aggregate%encoded_element%0#0",
+        "32"
+      ]
+    },
+    "219": {
+      "op": "extract_uint64",
+      "defined_out": [
+        "account#0",
+        "aggregate%array_length%0#0",
+        "amount#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "account#0",
+        "amount#0"
+      ]
+    },
+    "220": {
+      "op": "itxn_begin"
+    },
+    "221": {
+      "op": "itxn_field Amount",
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "account#0"
+      ]
+    },
+    "223": {
+      "op": "itxn_field Receiver",
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "225": {
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1",
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "1"
+      ]
+    },
+    "226": {
+      "op": "itxn_field TypeEnum",
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "228": {
+      "op": "intc_0 // 0",
+      "defined_out": [
+        "0",
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "0"
+      ]
+    },
+    "229": {
+      "op": "itxn_field Fee",
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "231": {
+      "op": "itxn_submit"
+    },
+    "232": {
+      "op": "intc_1 // 1",
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0",
+        "1"
+      ]
+    },
+    "233": {
+      "op": "+",
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "234": {
+      "op": "bury 1",
+      "defined_out": [
+        "aggregate%array_length%0#0",
+        "destinations#0",
+        "item_index_internal%0#0"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    },
+    "236": {
+      "op": "b sendAlgo_for_header@2"
+    },
+    "239": {
+      "block": "sendAlgo_after_for@6",
+      "stack_in": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0"
+      ],
+      "op": "intc_1 // 1",
+      "defined_out": [
+        "1"
+      ],
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0",
+        "1"
+      ]
+    },
+    "240": {
+      "op": "return",
+      "stack_out": [
+        "destinations#0",
+        "aggregate%array_length%0#0",
+        "item_index_internal%0#0"
+      ]
+    }
+  }
+}

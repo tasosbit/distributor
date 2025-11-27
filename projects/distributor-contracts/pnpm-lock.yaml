@@ -14,13 +14,13 @@ importers:
     devDependencies:
       '@algorandfoundation/algokit-client-generator':
         specifier: ^6.0.0
-        version: 6.0.1(@algorandfoundation/algokit-utils@9.1.2(algosdk@3.5.2))(algosdk@3.5.2)
+        version: 6.0.1(@algorandfoundation/algokit-utils@9.2.0-beta.2(algosdk@3.5.2))(algosdk@3.5.2)
       '@algorandfoundation/algokit-utils':
-        specifier: ^9.0.0
-        version: 9.1.2(algosdk@3.5.2)
+        specifier: 9.2.0-beta.2
+        version: 9.2.0-beta.2(algosdk@3.5.2)
       '@algorandfoundation/algokit-utils-debug':
         specifier: ^1.0.4
-        version: 1.0.4(@algorandfoundation/algokit-utils@9.1.2(algosdk@3.5.2))(algosdk@3.5.2)
+        version: 1.0.4(@algorandfoundation/algokit-utils@9.2.0-beta.2(algosdk@3.5.2))(algosdk@3.5.2)
       '@algorandfoundation/algorand-typescript-testing':
         specifier: ^1.0.1
         version: 1.0.1(tslib@2.8.1)
@@ -84,11 +84,11 @@ packages:
       '@algorandfoundation/algokit-utils': ^9.0.0
       algosdk: ^3.0.0
 
-  '@algorandfoundation/algokit-utils@9.1.2':
-    resolution: {integrity: sha512-gZTg9H5FAce+QcT79y8Eun8by+MtlgocYjIUvP2ahh2O0U0HCcTSjVux5lQZj5+EsSaL3sR0p+BmjXnPAMplbA==}
+  '@algorandfoundation/algokit-utils@9.2.0-beta.2':
+    resolution: {integrity: sha512-+PBC9rLvv47L8fBqPFVDYAGUFoZdDg6VKq1oVjimnxGiwKgcDSglyFQlxuFrTMcDgPocjeRJFY3mxNezgxz2rg==}
     engines: {node: '>=20.0'}
     peerDependencies:
-      algosdk: ^3.0.0
+      algosdk: ^3.5.2
 
   '@algorandfoundation/algorand-typescript-testing@1.0.1':
     resolution: {integrity: sha512-KXgvxnmQh8JdJN1v6b187Oxn09pAsKbzTviVymguwhKTRDuhkzwwBHmMzwq21PV+3RU9xa1zDQ5kTDp016+tRg==}
@@ -1628,22 +1628,22 @@ packages:
 
 snapshots:
 
-  '@algorandfoundation/algokit-client-generator@6.0.1(@algorandfoundation/algokit-utils@9.1.2(algosdk@3.5.2))(algosdk@3.5.2)':
+  '@algorandfoundation/algokit-client-generator@6.0.1(@algorandfoundation/algokit-utils@9.2.0-beta.2(algosdk@3.5.2))(algosdk@3.5.2)':
     dependencies:
-      '@algorandfoundation/algokit-utils': 9.1.2(algosdk@3.5.2)
+      '@algorandfoundation/algokit-utils': 9.2.0-beta.2(algosdk@3.5.2)
       algosdk: 3.5.2
       chalk: 5.6.2
       change-case: 5.4.4
       commander: 14.0.2
       jsonschema: 1.5.0
 
-  '@algorandfoundation/algokit-utils-debug@1.0.4(@algorandfoundation/algokit-utils@9.1.2(algosdk@3.5.2))(algosdk@3.5.2)':
+  '@algorandfoundation/algokit-utils-debug@1.0.4(@algorandfoundation/algokit-utils@9.2.0-beta.2(algosdk@3.5.2))(algosdk@3.5.2)':
     dependencies:
-      '@algorandfoundation/algokit-utils': 9.1.2(algosdk@3.5.2)
+      '@algorandfoundation/algokit-utils': 9.2.0-beta.2(algosdk@3.5.2)
       algosdk: 3.5.2
       buffer: 6.0.3
 
-  '@algorandfoundation/algokit-utils@9.1.2(algosdk@3.5.2)':
+  '@algorandfoundation/algokit-utils@9.2.0-beta.2(algosdk@3.5.2)':
     dependencies:
       algosdk: 3.5.2
       buffer: 6.0.3
