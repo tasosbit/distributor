@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - 'docs/**'
+      - '**.md'
+      - '.vscode/**'
+      - '.idea/**'
+
+permissions:
+  contents: read
+  packages: read
+
+jobs:
+  distributor-contracts-validate:
+    name: Run distributor-contracts release
+    secrets: inherit
+    uses: ./.github/workflows/distributor-contracts-ci.yaml
+
+  distributor-contracts-release:
+    name: Run distributor-contracts release
+    secrets: inherit
+    uses: ./.github/workflows/distributor-contracts-cd.yaml
+    needs: distributor-contracts-validate
+
+  distributor-frontend-validate:
+    name: Run distributor-frontend release
+    secrets: inherit
+    uses: ./.github/workflows/distributor-frontend-ci.yaml
+
+  distributor-frontend-release:
+    name: Run distributor-frontend release
+    secrets: inherit
+    uses: ./.github/workflows/distributor-frontend-cd.yaml
+    needs: distributor-frontend-validate

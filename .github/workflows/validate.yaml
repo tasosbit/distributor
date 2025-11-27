@@ -1,0 +1,14 @@
+name: Pull Request validation
+
+on: [pull_request]
+
+
+jobs:
+  distributor-contracts-ci:
+    name: Run distributor-contracts validation
+    uses: ./.github/workflows/distributor-contracts-ci.yaml
+
+  distributor-frontend-ci:
+    name: Run distributor-frontend validation
+    uses: ./.github/workflows/distributor-frontend-ci.yaml
+
