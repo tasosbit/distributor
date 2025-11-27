@@ -15,14 +15,11 @@ export async function deploy() {
 
   const { appClient, result } = await factory.deploy({ onUpdate: 'append', onSchemaBreak: 'append' })
 
-  // If app was just created fund the app account
-  // if (['create', 'replace'].includes(result.operationPerformed)) {
   await algorand.send.payment({
-    amount: (5).algo(),
+    amount: (50).algo(),
     sender: deployer.addr,
     receiver: appClient.appAddress,
   })
-  // }
 
   const accounts = new Array(256).fill(0).map(() => algosdk.generateAccount())
   const allDestinations: [string, bigint][] = accounts.map((account) => [account.addr.toString(), 100_000n])
