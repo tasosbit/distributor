@@ -3,23 +3,34 @@
 
 // @algorandfoundation/algorand-typescript/arc4/index.d.ts::Contract.approvalProgram() -> uint64:
 main:
-    intcblock 0 1 40 8
-    // smart_contracts/distributor/contract.algo.ts:5
+    intcblock 0 1 4 40
+    bytecblock "amount" 0x7f8a9678
+    txn ApplicationID
+    bnz main_after_if_else@2
+    // smart_contracts/distributor/contract.algo.ts:21
+    // amount = GlobalState<uint64>({ key: 'amount', initialValue: 0 })
+    bytec_0 // "amount"
+    intc_0 // 0
+    app_global_put
+
+main_after_if_else@2:
+    // smart_contracts/distributor/contract.algo.ts:20
     // export class Distributor extends Contract {
     txn NumAppArgs
-    bz main___algots__.defaultCreate@10
+    bz main___algots__.defaultCreate@11
     txn OnCompletion
     !
     assert // OnCompletion must be NoOp
     txn ApplicationID
     assert
-    pushbytess 0xab690b69 0xcc0b88a3 0x2a5c6416 // method "optin(uint64)void", method "sendAsset(uint64,(address,uint64)[])void", method "sendAlgo((address,uint64)[])void"
+    pushbytes 0xab690b69 // method "optin(uint64)void"
+    bytec_1 // method "sendAsset((address,uint64)[])void"
     txna ApplicationArgs 0
-    match optin sendAsset sendAlgo
+    match optin sendAsset
     err
 
-main___algots__.defaultCreate@10:
-    // smart_contracts/distributor/contract.algo.ts:5
+main___algots__.defaultCreate@11:
+    // smart_contracts/distributor/contract.algo.ts:20
     // export class Distributor extends Contract {
     txn OnCompletion
     !
@@ -33,16 +44,16 @@ main___algots__.defaultCreate@10:
 
 // smart_contracts/distributor/contract.algo.ts::Distributor.optin[routing]() -> void:
 optin:
-    // smart_contracts/distributor/contract.algo.ts:6
+    // smart_contracts/distributor/contract.algo.ts:23
     // public optin(asset: Asset) {
     txna ApplicationArgs 1
     dup
     len
-    intc_3 // 8
+    pushint 8 // 8
     ==
     assert // invalid number of bytes for arc4.uint64
     btoi
-    // smart_contracts/distributor/contract.algo.ts:7-13
+    // smart_contracts/distributor/contract.algo.ts:24-30
     // itxn
     //   .assetTransfer({
     //     xferAsset: asset.id,
@@ -51,27 +62,27 @@ optin:
     //   })
     //   .submit()
     itxn_begin
-    // smart_contracts/distributor/contract.algo.ts:10
+    // smart_contracts/distributor/contract.algo.ts:27
     // assetReceiver: Global.currentApplicationAddress,
     global CurrentApplicationAddress
-    // smart_contracts/distributor/contract.algo.ts:11
+    // smart_contracts/distributor/contract.algo.ts:28
     // assetAmount: 0,
     intc_0 // 0
     itxn_field AssetAmount
     itxn_field AssetReceiver
     itxn_field XferAsset
-    // smart_contracts/distributor/contract.algo.ts:7-12
+    // smart_contracts/distributor/contract.algo.ts:24-29
     // itxn
     //   .assetTransfer({
     //     xferAsset: asset.id,
     //     assetReceiver: Global.currentApplicationAddress,
     //     assetAmount: 0,
     //   })
-    pushint 4 // 4
+    intc_2 // 4
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
-    // smart_contracts/distributor/contract.algo.ts:7-13
+    // smart_contracts/distributor/contract.algo.ts:24-30
     // itxn
     //   .assetTransfer({
     //     xferAsset: asset.id,
@@ -80,7 +91,7 @@ optin:
     //   })
     //   .submit()
     itxn_submit
-    // smart_contracts/distributor/contract.algo.ts:6
+    // smart_contracts/distributor/contract.algo.ts:23
     // public optin(asset: Asset) {
     intc_1 // 1
     return
@@ -88,22 +99,17 @@ optin:
 
 // smart_contracts/distributor/contract.algo.ts::Distributor.sendAsset[routing]() -> void:
 sendAsset:
-    // smart_contracts/distributor/contract.algo.ts:16
-    // public sendAsset(asset: Asset, destinations: Destination[]) {
+    pushbytes ""
+    dupn 2
+    // smart_contracts/distributor/contract.algo.ts:33
+    // public sendAsset(destinations: Destination[]) {
     txna ApplicationArgs 1
-    dup
-    len
-    intc_3 // 8
-    ==
-    assert // invalid number of bytes for arc4.uint64
-    btoi
-    txna ApplicationArgs 2
     dupn 2
     intc_0 // 0
     extract_uint16 // on error: invalid array length header
     dup
     cover 2
-    intc_2 // 40
+    intc_3 // 40
     *
     pushint 2 // 2
     +
@@ -111,150 +117,268 @@ sendAsset:
     len
     ==
     assert // invalid number of bytes for arc4.dynamic_array<arc4.tuple<account,uint64>>
+    // smart_contracts/distributor/contract.algo.ts:34
+    // assert(Txn.groupIndex > 0, 'ERR:INVALID_GROUP_INDEX')
+    txn GroupIndex
+    assert // ERR:INVALID_GROUP_INDEX
+    // smart_contracts/distributor/contract.algo.ts:36
+    // if (Txn.groupIndex === 1) {
+    txn GroupIndex
+    intc_1 // 1
+    ==
+    bz sendAsset_else_body@3
+    // smart_contracts/distributor/contract.algo.ts:67
+    // gtxn.AssetTransferTxn(0),
     intc_0 // 0
+    gtxns TypeEnum
+    dup
+    intc_2 // axfer
+    ==
+    assert // transaction type is axfer
+    // smart_contracts/distributor/contract.algo.ts:69
+    // type: TransactionType.AssetTransfer,
+    intc_2 // 4
+    // smart_contracts/distributor/contract.algo.ts:66-73
+    // assertMatch(
+    //   gtxn.AssetTransferTxn(0),
+    //   {
+    //     type: TransactionType.AssetTransfer,
+    //     assetReceiver: Global.currentApplicationAddress,
+    //   },
+    //   'ERR:PREV_NOT_ASSET_XFER',
+    // )
+    ==
+    // smart_contracts/distributor/contract.algo.ts:67
+    // gtxn.AssetTransferTxn(0),
+    intc_0 // 0
+    // smart_contracts/distributor/contract.algo.ts:66-73
+    // assertMatch(
+    //   gtxn.AssetTransferTxn(0),
+    //   {
+    //     type: TransactionType.AssetTransfer,
+    //     assetReceiver: Global.currentApplicationAddress,
+    //   },
+    //   'ERR:PREV_NOT_ASSET_XFER',
+    // )
+    gtxns AssetReceiver
+    // smart_contracts/distributor/contract.algo.ts:70
+    // assetReceiver: Global.currentApplicationAddress,
+    global CurrentApplicationAddress
+    // smart_contracts/distributor/contract.algo.ts:66-73
+    // assertMatch(
+    //   gtxn.AssetTransferTxn(0),
+    //   {
+    //     type: TransactionType.AssetTransfer,
+    //     assetReceiver: Global.currentApplicationAddress,
+    //   },
+    //   'ERR:PREV_NOT_ASSET_XFER',
+    // )
+    ==
+    &&
+    assert // ERR:PREV_NOT_ASSET_XFER
 
-sendAsset_for_header@2:
-    // smart_contracts/distributor/contract.algo.ts:17
-    // for (const [account, amount] of clone(destinations)) {
-    dup
-    dig 2
-    <
-    bz sendAsset_after_for@6
-    dig 2
-    extract 2 0
+sendAsset_after_if_else@4:
+    // smart_contracts/distributor/contract.algo.ts:42
+    // const asset = gtxn.AssetTransferTxn(0).xferAsset
+    intc_0 // 0
+    gtxns TypeEnum
+    intc_2 // axfer
+    ==
+    assert // transaction type is axfer
+    intc_0 // 0
+    gtxns XferAsset
+    bury 5
+    // smart_contracts/distributor/contract.algo.ts:43
+    // let totalAmount: uint64 = 0
+    intc_0 // 0
+    bury 3
+    intc_0 // 0
+    bury 4
+
+sendAsset_for_header@5:
+    // smart_contracts/distributor/contract.algo.ts:44
+    // for (const [account, amount] of destinations as Readonly<Destination[]>) {
+    dig 3
     dig 1
-    dup
-    cover 2
-    intc_2 // 40
-    *
-    intc_2 // 40
-    extract3 // on error: index access is out of bounds
-    dup
-    extract 0 32
-    swap
-    pushint 32 // 32
-    extract_uint64
-    // smart_contracts/distributor/contract.algo.ts:18-24
-    // itxn
-    //   .assetTransfer({
-    //     xferAsset: asset.id,
-    //     assetReceiver: account,
-    //     assetAmount: amount,
-    //   })
-    //   .submit()
-    itxn_begin
-    itxn_field AssetAmount
-    itxn_field AssetReceiver
+    <
+    bz sendAsset_after_for@9
+    dig 1
+    extract 2 0
     dig 4
-    itxn_field XferAsset
-    // smart_contracts/distributor/contract.algo.ts:18-23
-    // itxn
-    //   .assetTransfer({
-    //     xferAsset: asset.id,
-    //     assetReceiver: account,
-    //     assetAmount: amount,
-    //   })
-    pushint 4 // 4
-    itxn_field TypeEnum
-    intc_0 // 0
-    itxn_field Fee
-    // smart_contracts/distributor/contract.algo.ts:18-24
-    // itxn
-    //   .assetTransfer({
-    //     xferAsset: asset.id,
-    //     assetReceiver: account,
-    //     assetAmount: amount,
-    //   })
-    //   .submit()
-    itxn_submit
-    intc_1 // 1
-    +
-    bury 1
-    b sendAsset_for_header@2
-
-sendAsset_after_for@6:
-    // smart_contracts/distributor/contract.algo.ts:16
-    // public sendAsset(asset: Asset, destinations: Destination[]) {
-    intc_1 // 1
-    return
-
-
-// smart_contracts/distributor/contract.algo.ts::Distributor.sendAlgo[routing]() -> void:
-sendAlgo:
-    // smart_contracts/distributor/contract.algo.ts:28
-    // public sendAlgo(destinations: Destination[]) {
-    txna ApplicationArgs 1
-    dupn 2
-    intc_0 // 0
-    extract_uint16 // on error: invalid array length header
     dup
     cover 2
-    intc_2 // 40
+    intc_3 // 40
     *
-    pushint 2 // 2
-    +
-    swap
-    len
-    ==
-    assert // invalid number of bytes for arc4.dynamic_array<arc4.tuple<account,uint64>>
-    intc_0 // 0
-
-sendAlgo_for_header@2:
-    // smart_contracts/distributor/contract.algo.ts:29
-    // for (const [account, amount] of clone(destinations)) {
-    dup
-    dig 2
-    <
-    bz sendAlgo_after_for@6
-    dig 2
-    extract 2 0
-    dig 1
-    dup
-    cover 2
-    intc_2 // 40
-    *
-    intc_2 // 40
+    intc_3 // 40
     extract3 // on error: index access is out of bounds
     dup
     extract 0 32
     swap
     pushint 32 // 32
     extract_uint64
-    // smart_contracts/distributor/contract.algo.ts:30-35
+    // smart_contracts/distributor/contract.algo.ts:45-51
     // itxn
-    //   .payment({
-    //     receiver: account,
-    //     amount: amount,
+    //   .assetTransfer({
+    //     xferAsset: asset.id,
+    //     assetReceiver: account,
+    //     assetAmount: amount,
     //   })
     //   .submit()
     itxn_begin
-    itxn_field Amount
-    itxn_field Receiver
-    // smart_contracts/distributor/contract.algo.ts:30-34
+    dup
+    itxn_field AssetAmount
+    swap
+    itxn_field AssetReceiver
+    dig 6
+    itxn_field XferAsset
+    // smart_contracts/distributor/contract.algo.ts:45-50
     // itxn
-    //   .payment({
-    //     receiver: account,
-    //     amount: amount,
+    //   .assetTransfer({
+    //     xferAsset: asset.id,
+    //     assetReceiver: account,
+    //     assetAmount: amount,
     //   })
-    intc_1 // 1
+    intc_2 // 4
     itxn_field TypeEnum
     intc_0 // 0
     itxn_field Fee
-    // smart_contracts/distributor/contract.algo.ts:30-35
+    // smart_contracts/distributor/contract.algo.ts:45-51
     // itxn
-    //   .payment({
-    //     receiver: account,
-    //     amount: amount,
+    //   .assetTransfer({
+    //     xferAsset: asset.id,
+    //     assetReceiver: account,
+    //     assetAmount: amount,
     //   })
     //   .submit()
     itxn_submit
+    // smart_contracts/distributor/contract.algo.ts:52
+    // totalAmount += amount
+    dig 4
+    +
+    bury 4
     intc_1 // 1
     +
-    bury 1
-    b sendAlgo_for_header@2
+    bury 4
+    b sendAsset_for_header@5
 
-sendAlgo_after_for@6:
-    // smart_contracts/distributor/contract.algo.ts:28
-    // public sendAlgo(destinations: Destination[]) {
+sendAsset_after_for@9:
+    // smart_contracts/distributor/contract.algo.ts:55
+    // if (Txn.groupIndex === Global.groupSize - 1) {
+    txn GroupIndex
+    global GroupSize
+    intc_1 // 1
+    -
+    ==
+    bz sendAsset_else_body@11
+    // smart_contracts/distributor/contract.algo.ts:56
+    // const initialAmount = gtxn.AssetTransferTxn(0).assetAmount
+    intc_0 // 0
+    gtxns AssetAmount
+    // smart_contracts/distributor/contract.algo.ts:57
+    // const totalSent: uint64 = totalAmount + this.amount.value
+    intc_0 // 0
+    // smart_contracts/distributor/contract.algo.ts:21
+    // amount = GlobalState<uint64>({ key: 'amount', initialValue: 0 })
+    bytec_0 // "amount"
+    // smart_contracts/distributor/contract.algo.ts:57
+    // const totalSent: uint64 = totalAmount + this.amount.value
+    app_global_get_ex
+    assert // check GlobalState exists
+    dig 4
+    +
+    // smart_contracts/distributor/contract.algo.ts:58
+    // assert(initialAmount === totalSent, 'ERR:UNDERSPEND')
+    ==
+    assert // ERR:UNDERSPEND
+    // smart_contracts/distributor/contract.algo.ts:21
+    // amount = GlobalState<uint64>({ key: 'amount', initialValue: 0 })
+    bytec_0 // "amount"
+    // smart_contracts/distributor/contract.algo.ts:59
+    // this.amount.value = 0
+    intc_0 // 0
+    app_global_put
+
+sendAsset_after_if_else@12:
+    // smart_contracts/distributor/contract.algo.ts:33
+    // public sendAsset(destinations: Destination[]) {
     intc_1 // 1
     return
+
+sendAsset_else_body@11:
+    // smart_contracts/distributor/contract.algo.ts:61
+    // this.amount.value = this.amount.value + totalAmount
+    intc_0 // 0
+    // smart_contracts/distributor/contract.algo.ts:21
+    // amount = GlobalState<uint64>({ key: 'amount', initialValue: 0 })
+    bytec_0 // "amount"
+    // smart_contracts/distributor/contract.algo.ts:61
+    // this.amount.value = this.amount.value + totalAmount
+    app_global_get_ex
+    assert // check GlobalState exists
+    dig 3
+    +
+    // smart_contracts/distributor/contract.algo.ts:21
+    // amount = GlobalState<uint64>({ key: 'amount', initialValue: 0 })
+    bytec_0 // "amount"
+    // smart_contracts/distributor/contract.algo.ts:61
+    // this.amount.value = this.amount.value + totalAmount
+    swap
+    app_global_put
+    b sendAsset_after_if_else@12
+
+sendAsset_else_body@3:
+    // smart_contracts/distributor/contract.algo.ts:77
+    // const txn = gtxn.ApplicationCallTxn(Txn.groupIndex - 1)
+    txn GroupIndex
+    intc_1 // 1
+    -
+    dup
+    gtxns TypeEnum
+    dup
+    pushint 6 // appl
+    ==
+    assert // transaction type is appl
+    // smart_contracts/distributor/contract.algo.ts:81
+    // type: TransactionType.ApplicationCall,
+    pushint 6 // 6
+    // smart_contracts/distributor/contract.algo.ts:78-86
+    // assertMatch(
+    //   txn,
+    //   {
+    //     type: TransactionType.ApplicationCall,
+    //     appId: Global.currentApplicationId,
+    //     onCompletion: OnCompleteAction.NoOp,
+    //   },
+    //   'ERR:PREV_NOT_APP_CALL',
+    // )
+    ==
+    dig 1
+    gtxns ApplicationID
+    // smart_contracts/distributor/contract.algo.ts:82
+    // appId: Global.currentApplicationId,
+    global CurrentApplicationID
+    // smart_contracts/distributor/contract.algo.ts:78-86
+    // assertMatch(
+    //   txn,
+    //   {
+    //     type: TransactionType.ApplicationCall,
+    //     appId: Global.currentApplicationId,
+    //     onCompletion: OnCompleteAction.NoOp,
+    //   },
+    //   'ERR:PREV_NOT_APP_CALL',
+    // )
+    ==
+    &&
+    dig 1
+    gtxns OnCompletion
+    !
+    &&
+    assert // ERR:PREV_NOT_APP_CALL
+    // smart_contracts/distributor/contract.algo.ts:87
+    // assert(txn.appArgs(0) === methodSelector('sendAsset((address,uint64)[])void'), 'ERR:PREV_NOT_SENDASSET')
+    intc_0 // 0
+    gtxnsas ApplicationArgs
+    bytec_1 // method "sendAsset((address,uint64)[])void"
+    ==
+    assert // ERR:PREV_NOT_SENDASSET
+    b sendAsset_after_if_else@4

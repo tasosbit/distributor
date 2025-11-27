@@ -1,4 +1,5 @@
 import { AlgorandClient } from '@algorandfoundation/algokit-utils'
+import { AccessReference } from '@algorandfoundation/algokit-utils/types/app-manager'
 import algosdk, { makeBasicAccountTransactionSigner } from 'algosdk'
 import { DistributorComposer, DistributorFactory } from '../artifacts/distributor/DistributorClient'
 
@@ -34,7 +35,10 @@ export async function deploy() {
     extraFee: (1000).microAlgo(),
   })
 
-  const accounts = new Array(7 * 15).fill(0).map(() => algosdk.generateAccount())
+  const receiverPerAppCall = 7
+  const appCalls = 15
+
+  const accounts = new Array(receiverPerAppCall * appCalls).fill(0).map(() => algosdk.generateAccount())
 
   await Promise.all(
     accounts.map(async (account) =>
@@ -72,26 +76,20 @@ export async function deploy() {
     }),
   )
 
-  for (const destinations of chunk(allDestinations, 7)) {
-    const accessReferences = [...destinations.map((destination) => ({ holding: { assetId, address: destination[0] } }))]
-    console.log({ l: accessReferences.length })
-    console.log(accessReferences)
+  for (const destinations of chunk(allDestinations, receiverPerAppCall)) {
+    const accessReferences: AccessReference[] = [
+      ...destinations.flatMap((destination) => ({ holding: { assetId, address: destination[0] } })),
+    ]
+    // console.log({ l: accessReferences.length })
+    // console.log(accessReferences)
     builder = builder.sendAsset({
-      args: { destinations, asset: assetId },
+      args: { destinations },
       accessReferences,
       extraFee: (destinations.length * 1000).microAlgo(),
     })
   }
 
-  // const {
-  //   simulateResponse: {
-  //     txnGroups: [{ appBudgetConsumed }],
-  //   },
-  // } = await builder.simulate()
-
-  // console.log({ appBudgetConsumed })
-
-  const { txIds } = await builder.send({ populateAppCallResources: false })
+  const { txIds } = await builder.send({ populateAppCallResources: false, coverAppCallInnerTransactionFees: false })
   console.log(...txIds)
 }
 
